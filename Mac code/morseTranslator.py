@@ -35,7 +35,7 @@ class charicters:
         self.letter = list(string.ascii_lowercase)
         for i in range(10):
             i+1
-            self.letter.append(i)
+            self.letter.append(str(i))
         self.letter.append(' ')
         self.letter.append('.')
 
@@ -51,9 +51,9 @@ class inout:
     def askUser(self, switch):
         match switch:
             case 'Code':
-                self.stringToTranlate = input('What would you like to translate into morse code?\n')
+                self.stringToTranlate = str(input('What would you like to translate into morse code?\n'))
             case 'Text':
-                self.stringToTranlate = input('What morse code would you like to turn into english?\n')
+                self.stringToTranlate = str(input('What morse code would you like to turn into english?\n'))
 
 class convert:
 
