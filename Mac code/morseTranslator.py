@@ -54,6 +54,8 @@ class inout:
                 self.stringToTranlate = str(input('What would you like to translate into morse code?\n'))
             case 'Text':
                 self.stringToTranlate = str(input('What morse code would you like to turn into english?\n'))
+            case 'Detect':
+                self.stringToTranlate = str(input('What would you like to translate?\n'))
 
 class convert:
 
@@ -88,7 +90,11 @@ class convert:
             elif i%2 == 0:
                 translatedList.append(' ')
         return translatedList
-        
+
+    def detectLetter(self):
+        if io.stringToTranlate[0] in ch.letter:
+            return True
+        return False
 
 class master:
 
@@ -96,16 +102,34 @@ class master:
         self.con = con
         self.io = io
         self.displayToTerminal = True
+        self.ran = False
 
     def control(self):
-        switch = int(input('1) Translate english to morse \n' \
-                       '2) Translate morse to english \n'))
-        if switch == 1:
-            self.toCode()
-        elif switch == 2:
-            self.toText()
-        else:
+        switch = int(input( '1) Translate english to morse \n' \
+                            '2) Translate morse to english \n' \
+                            '3) detect \n'))
+        match switch:
+            case 1:
+                self.toCode()
+                self.ran = True
+            case 2:
+                self.toText()
+                self.ran = True
+            case 3:
+                self.Detect()
+                self.ran = True
+        if not self.ran:
             print('Input error')
+
+    def Detect(self):
+        io.askUser('Detect')
+        if con.detectLetter():
+            output = con.translateToCode()
+        else:
+            output = con.translateToText()
+        output = ''.join(output)
+        if self.displayToTerminal:
+            print(output)
 
     def toCode(self):
         self.converter('Code', con.translateToCode)
