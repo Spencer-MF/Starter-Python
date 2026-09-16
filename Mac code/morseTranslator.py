@@ -57,6 +57,11 @@ class inout:
             case 'Detect':
                 self.stringToTranlate = str(input('What would you like to translate?\n'))
 
+class toFile:
+
+    def __init__(self):
+        pass
+
 class convert:
 
     def __init__(self, ch, io):
@@ -149,6 +154,7 @@ md = morseDict()
 ch = charicters(md)
 io = inout()
 con = convert(ch, io)
+tf = toFile()
 ma = master(con, io)
 
 def main():
