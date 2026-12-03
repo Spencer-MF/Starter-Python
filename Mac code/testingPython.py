@@ -21,7 +21,7 @@ class Fibsq:
             pastValue = startValue - holdValue
             end = Utility.end_of_num(i)
             if countUp == True:
-                print(f'the {i + 1}{end} value in the sequence is: ' + str(startValue))
+                print(f'the {i}{end} value in the sequence is: ' + str(startValue))
 
         if not countUp == True:
             print(f'the {n}{end} value in the sequence is: ' + str(startValue))
@@ -48,7 +48,7 @@ class Fibsq:
             counter += 1
             end = Utility.end_of_num(counter)
             if countUp == True:
-                print(f'the {counter + int(1)}{end} value in your sequence is: ' + str(startValue))
+                print(f'the {counter}{end} value in your sequence is: ' + str(startValue))
 
         if not countUp == True:
             if startValue == int(n):

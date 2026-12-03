@@ -24,7 +24,7 @@ class Primes():
         for i in range(value):
             progress += 1
             if Primes.isPrime(i):
-                end = Utility.end_of_num(i-1)
+                end = Utility.end_of_num(i)
                 counter += 1
                 print(f'{i} is the {counter}{end} prime number under {value},   {progress}/{value}')
 
@@ -49,9 +49,9 @@ class Primes():
         while(progress <  count):
             i += 1
             if Primes.isPrime(i):
-                end = Utility.end_of_num(counter)
                 counter += 1
                 progress += 1
+                end = Utility.end_of_num(counter)
                 if countUp and Print:
                     print(f'{i} is the {counter}{end} prime')
         if not countUp and Print:
